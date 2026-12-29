@@ -14,26 +14,45 @@
 <div class="nav"><button class="tab active" data-view="predict">Live prediction</button><button class="tab" data-view="vehicle">3D vehicle</button><button class="tab" data-view="validation">Model validation</button><button class="tab" data-view="audit">Dataset audit</button><button class="tab" data-view="conventions">Coefficient conventions</button></div>
 <section id="predict" class="view active"><div class="grid"><aside class="panel"><h2>Operating condition</h2>
 <div class="control">
-    <label for="mach">Mach number <output id="machVal">2.0</output></label>
-    <input id="mach" type="range" min="0.6" max="2.0" step="0.1" value="2.0">
+    <label for="mach">
+        Mach number <output id="machVal">2.0</output>
+    </label>
+    <input id="mach" type="range"
+           min="0.6" max="2.0" step="0.1" value="2.0"
+           oninput="document.getElementById('machVal').value = Number(this.value).toFixed(1)">
+
     <div class="hint">Training levels: 0.6, 1.2, 2.0</div>
 </div>
   <div class="control"><label for="alpha">Angle of attack α <output id="alphaVal">0°</output></label><input id="alpha" type="range" min="0" max="20" step="0.5" value="0"><div class="hint">Training levels: 0, 2, 5, 10, 15, 20°</div></div>
 <div class="control"><label for="delta">Canard deflection δ</label><select id="delta"><option>0</option><option>2</option><option>5</option></select></div>
 <div class="control"><label for="roll">Roll angle</label><select id="roll"><option>0</option><option>22.5</option></select></div>
 <div class="control">
-    <label for="canard">Canard span <output id="canardVal">25 mm</output></label>
-    <input id="canard" type="range" min="20" max="30" step="0.5" value="25">
+    <label for="canard">Canard span
+        <output id="canardVal">25 mm</output>
+    </label>
+    <input id="canard" type="range"
+           min="20" max="30" step="0.5" value="25"
+           oninput="document.getElementById('canardVal').value = this.value + ' mm'">
     <div class="hint">Training levels: 20, 25, 30 mm</div>
 </div>
-  <div class="control">
-    <label for="fin">Fin span <output id="finVal">30 mm</output></label>
-    <input id="fin" type="range" min="20" max="30" step="0.5" value="30">
+
+<div class="control">
+    <label for="fin">Fin span
+        <output id="finVal">30 mm</output>
+    </label>
+    <input id="fin" type="range"
+           min="20" max="30" step="0.5" value="30"
+           oninput="document.getElementById('finVal').value = this.value + ' mm'">
     <div class="hint">Range: 20–30 mm</div>
 </div>
+
 <div class="control">
-    <label for="cf">Canard–fin hinge distance <output id="cfVal">725 mm</output></label>
-    <input id="cf" type="range" min="625" max="825" step="1" value="725">
+    <label for="cf">Canard–fin hinge distance
+        <output id="cfVal">725 mm</output>
+    </label>
+    <input id="cf" type="range"
+           min="625" max="825" step="1" value="725"
+           oninput="document.getElementById('cfVal').value = this.value + ' mm'">
     <div class="hint">Training levels: 625, 725, 825 mm</div>
 </div>
   <div class="actions"><button class="button" id="reset">Reset inputs</button><button class="button secondary" id="csv">Download source CSV</button></div>
